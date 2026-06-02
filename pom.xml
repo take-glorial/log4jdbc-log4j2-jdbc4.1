@@ -58,7 +58,6 @@
                            <activeProfile>compiler</activeProfile>
                          </activeProfiles>
                      -->
-                    <executable>${java.home}/bin/javac</executable>
                     <verbose>true</verbose>
                 </configuration>
             </plugin>
