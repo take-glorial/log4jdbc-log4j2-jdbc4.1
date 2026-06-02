@@ -61,6 +61,26 @@
                     <verbose>true</verbose>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                            <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                        </manifest>
+                        <manifestEntries>
+                            <!-- 관련 홈페이지 URL -->
+                            <Url>https://github.com/take-glorial/log4jdbc-log4j2-jdbc4.1</Url>
+                            <!-- 빌드 작성자 (원하는 텍스트 입력) -->
+                            <Built-By>glorial</Built-By>
+                            <!-- JDK 정보 자동 삽입 -->
+                            <Build-Jdk>${java.version}</Build-Jdk>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
         </plugins>
         <finalName>log4jdbc-log4j2-jdbc4.1-${project.version}</finalName>
     </build>
