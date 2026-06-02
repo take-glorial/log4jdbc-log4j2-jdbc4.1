@@ -297,15 +297,15 @@ public final class Properties
 	private static java.util.Properties getProperties()
 	{
 		java.util.Properties props = new java.util.Properties(System.getProperties());
-    	//try to get the properties file.
-    	//default name is log4jdbc.log4j2.properties
-    	//check first if an alternative name has been provided in the System properties
-    	String propertyFile = props.getProperty("log4jdbc.log4j2.properties.file",
-    			"/log4jdbc.log4j2.properties");
+		String propertyFile = props.getProperty("log4jdbc.log4j2.properties.file", "/log4jdbc.log4j2.properties");
 		if (log != null) {
-		    log.debug("Trying to use properties file " + propertyFile);
+			log.debug("Trying to use properties file " + propertyFile);
 		}
-    	InputStream propStream = Properties.class.getResourceAsStream(propertyFile);
+
+		//InputStream propStream = Properties.class.getResourceAsStream(propertyFile);
+		ClassLoader cl = Thread.currentThread().getContextClassLoader();
+		InputStream propStream = cl.getResourceAsStream("log4jdbc.log4j2.properties");
+
     	if (propStream != null) {
     		try {
     			props.load(propStream);
