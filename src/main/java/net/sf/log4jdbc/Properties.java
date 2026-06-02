@@ -302,9 +302,13 @@ public final class Properties
 			log.debug("Trying to use properties file " + propertyFile);
 		}
 
+		if (propertyFile.startsWith("/")) {
+			propertyFile = propertyFile.substring(1);
+		}
+
 		//InputStream propStream = Properties.class.getResourceAsStream(propertyFile);
 		ClassLoader cl = Thread.currentThread().getContextClassLoader();
-		InputStream propStream = cl.getResourceAsStream("log4jdbc.log4j2.properties");
+		InputStream propStream = cl.getResourceAsStream(propertyFile);
 
     	if (propStream != null) {
     		try {
